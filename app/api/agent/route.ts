@@ -27,6 +27,19 @@ interface NormalizedAgentResponse {
   }
 }
 
+/**
+ * GET /api/agent — Health check endpoint
+ * Returns 200 so proxy/health checks don't trigger 405/500 errors
+ */
+export async function GET() {
+  return NextResponse.json({
+    status: 'ok',
+    endpoint: '/api/agent',
+    method: 'POST',
+    description: 'Send POST with { message, agent_id } to submit a task, or { task_id } to poll status',
+  })
+}
+
 function generateUUID(): string {
   return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
     const r = (Math.random() * 16) | 0
@@ -129,10 +142,10 @@ export async function POST(request: NextRequest) {
       return NextResponse.json(
         {
           success: false,
-          response: { status: 'error', result: {}, message: 'LYZR_API_KEY not configured' },
+          response: { status: 'error', result: {}, message: 'LYZR_API_KEY not configured. Please set the LYZR_API_KEY environment variable.' },
           error: 'LYZR_API_KEY not configured on server',
         },
-        { status: 500 }
+        { status: 200 }
       )
     }
 
@@ -151,7 +164,7 @@ export async function POST(request: NextRequest) {
         response: { status: 'error', result: {}, message: errorMsg },
         error: errorMsg,
       },
-      { status: 500 }
+      { status: 200 }
     )
   }
 }
@@ -215,7 +228,7 @@ async function submitTask(body: any) {
         error: errorMsg,
         raw_response: submitText,
       },
-      { status: submitRes.status }
+      { status: 200 }
     )
   }
 
@@ -249,10 +262,11 @@ async function pollTask(task_id: string) {
       {
         success: false,
         status: 'failed',
+        response: { status: 'error', result: {}, message: msg },
         error: msg,
         raw_response: pollText,
       },
-      { status: pollRes.status }
+      { status: 200 }
     )
   }
 
@@ -272,7 +286,7 @@ async function pollTask(task_id: string) {
         response: { status: 'error', result: {}, message: task.error || 'Agent task failed' },
         error: task.error || 'Agent task failed',
       },
-      { status: 500 }
+      { status: 200 }
     )
   }
 
