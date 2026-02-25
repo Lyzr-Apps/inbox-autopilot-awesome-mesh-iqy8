@@ -1,0 +1,135 @@
+{
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "Process Inbox / Approve & Send",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "manager_agent",
+      "type": "Agent",
+      "label": "Email Workflow Manager",
+      "nodeCategory": "agent"
+    },
+    {
+      "id": "classifier_agent",
+      "type": "Agent",
+      "label": "Email Classifier Agent",
+      "nodeCategory": "agent"
+    },
+    {
+      "id": "reply_agent",
+      "type": "Agent",
+      "label": "Reply Generator Agent",
+      "nodeCategory": "agent"
+    },
+    {
+      "id": "schedule_agent",
+      "type": "Agent",
+      "label": "Schedule Advisor Agent",
+      "nodeCategory": "agent"
+    },
+    {
+      "id": "sender_agent",
+      "type": "Agent",
+      "label": "Email Sender Agent",
+      "nodeCategory": "agent"
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Results Output",
+      "nodeCategory": "end"
+    }
+  ],
+  "edges": [
+    { "source": "input_node", "target": "manager_agent" },
+    { "source": "manager_agent", "target": "classifier_agent" },
+    { "source": "manager_agent", "target": "reply_agent" },
+    { "source": "manager_agent", "target": "schedule_agent" },
+    { "source": "manager_agent", "target": "output_node" },
+    { "source": "input_node", "target": "sender_agent" },
+    { "source": "sender_agent", "target": "output_node" }
+  ],
+  "agents": {
+    "email_classifier_agent": {
+      "agent_id": "699ee2cb1717c0a4ea09786c",
+      "name": "Email Classifier Agent",
+      "description": "Analyzes each email's content, sender, and subject to assign priority tags: client emergency, new business opportunity, scheduled follow-up, or routine.",
+      "role": "sub-agent",
+      "parent": "manager_agent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tools": [],
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false
+    },
+    "reply_generator_agent": {
+      "agent_id": "699ee2eae4a4ca3219d13179",
+      "name": "Reply Generator Agent",
+      "description": "Generates context-aware reply drafts tailored to email content and priority. Auto-sends routine replies via Gmail; queues complex/important drafts for review.",
+      "role": "sub-agent",
+      "parent": "manager_agent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "tools": ["GMAIL_SEND_EMAIL", "GMAIL_CREATE_EMAIL_DRAFT"],
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false
+    },
+    "schedule_advisor_agent": {
+      "agent_id": "699ee2eaff3015f83d7a7e8a",
+      "name": "Schedule Advisor Agent",
+      "description": "Checks Google Calendar for free/busy slots and suggests optimal response times for each email based on urgency and availability.",
+      "role": "sub-agent",
+      "parent": "manager_agent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tools": ["GOOGLECALENDAR_FIND_FREE_SLOTS", "GOOGLECALENDAR_LIST_EVENTS"],
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false
+    },
+    "email_workflow_manager": {
+      "agent_id": "699ee30ec0628a369079493f",
+      "name": "Email Workflow Manager",
+      "description": "Coordinates email fetching, classification, reply generation, and schedule analysis. Aggregates results into a unified sorted inbox with drafts and timing suggestions.",
+      "role": "manager",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "tools": ["GMAIL_FETCH_EMAILS"],
+      "managed_agents": [
+        "699ee2cb1717c0a4ea09786c",
+        "699ee2eae4a4ca3219d13179",
+        "699ee2eaff3015f83d7a7e8a"
+      ],
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false
+    },
+    "email_sender_agent": {
+      "agent_id": "699ee30efb33c8866e14efda",
+      "name": "Email Sender Agent",
+      "description": "Sends approved email drafts after consultant review. Dispatches finalized replies via Gmail with any edits applied.",
+      "role": "independent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tools": ["GMAIL_SEND_EMAIL", "GMAIL_REPLY_TO_THREAD"],
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false
+    }
+  }
+}

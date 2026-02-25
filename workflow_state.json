@@ -1,0 +1,57 @@
+{
+  "app_name": "ConsultantMail AI",
+  "created_at": "2026-02-25",
+  "agents": {
+    "email_classifier_agent": {
+      "agent_id": "699ee2cb1717c0a4ea09786c",
+      "name": "Email Classifier Agent",
+      "type": "sub-agent",
+      "parent_agent_id": "699ee30ec0628a369079493f"
+    },
+    "reply_generator_agent": {
+      "agent_id": "699ee2eae4a4ca3219d13179",
+      "name": "Reply Generator Agent",
+      "type": "sub-agent",
+      "parent_agent_id": "699ee30ec0628a369079493f"
+    },
+    "schedule_advisor_agent": {
+      "agent_id": "699ee2eaff3015f83d7a7e8a",
+      "name": "Schedule Advisor Agent",
+      "type": "sub-agent",
+      "parent_agent_id": "699ee30ec0628a369079493f"
+    },
+    "email_workflow_manager": {
+      "agent_id": "699ee30ec0628a369079493f",
+      "name": "Email Workflow Manager",
+      "type": "manager",
+      "managed_agent_ids": [
+        "699ee2cb1717c0a4ea09786c",
+        "699ee2eae4a4ca3219d13179",
+        "699ee2eaff3015f83d7a7e8a"
+      ]
+    },
+    "email_sender_agent": {
+      "agent_id": "699ee30efb33c8866e14efda",
+      "name": "Email Sender Agent",
+      "type": "independent"
+    }
+  },
+  "tool_integrations": {
+    "gmail": {
+      "tool_source": "composio",
+      "actions_used": [
+        "GMAIL_FETCH_EMAILS",
+        "GMAIL_SEND_EMAIL",
+        "GMAIL_CREATE_EMAIL_DRAFT",
+        "GMAIL_REPLY_TO_THREAD"
+      ]
+    },
+    "googlecalendar": {
+      "tool_source": "composio",
+      "actions_used": [
+        "GOOGLECALENDAR_FIND_FREE_SLOTS",
+        "GOOGLECALENDAR_LIST_EVENTS"
+      ]
+    }
+  }
+}

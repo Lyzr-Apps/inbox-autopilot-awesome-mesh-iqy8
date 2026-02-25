@@ -1,0 +1,62 @@
+{
+  "agent_name": "Schedule Advisor Agent",
+  "agent_id": "699ee2eaff3015f83d7a7e8a",
+  "description": "Checks Google Calendar for free/busy slots and suggests optimal response times for each email based on urgency and availability.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "schedule_suggestions": [
+      {
+        "email_id": "string",
+        "subject": "string",
+        "priority": "string",
+        "suggested_response_time": "string",
+        "time_slot_start": "string",
+        "time_slot_end": "string",
+        "reasoning": "string"
+      }
+    ],
+    "todays_free_slots": [
+      {
+        "start": "string",
+        "end": "string",
+        "duration_minutes": "number"
+      }
+    ],
+    "upcoming_meetings": [
+      {
+        "title": "string",
+        "start": "string",
+        "end": "string"
+      }
+    ]
+  },
+  "example_response": {
+    "schedule_suggestions": [
+      {
+        "email_id": "sample string",
+        "subject": "sample string",
+        "priority": "sample string",
+        "suggested_response_time": "sample string",
+        "time_slot_start": "sample string",
+        "time_slot_end": "sample string",
+        "reasoning": "sample string"
+      }
+    ],
+    "todays_free_slots": [
+      {
+        "start": "sample string",
+        "end": "sample string",
+        "duration_minutes": 0
+      }
+    ],
+    "upcoming_meetings": [
+      {
+        "title": "sample string",
+        "start": "sample string",
+        "end": "sample string"
+      }
+    ]
+  }
+}

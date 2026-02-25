@@ -1,0 +1,48 @@
+{
+  "agent_name": "Email Classifier Agent",
+  "agent_id": "699ee2cb1717c0a4ea09786c",
+  "description": "Analyzes each email's content, sender, and subject to assign priority tags: client emergency, new business opportunity, scheduled follow-up, or routine.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "classified_emails": [
+      {
+        "email_id": "string",
+        "sender": "string",
+        "subject": "string",
+        "snippet": "string",
+        "priority": "string",
+        "priority_reason": "string",
+        "received_at": "string"
+      }
+    ],
+    "summary": {
+      "total_emails": "number",
+      "emergency_count": "number",
+      "new_business_count": "number",
+      "followup_count": "number",
+      "routine_count": "number"
+    }
+  },
+  "example_response": {
+    "classified_emails": [
+      {
+        "email_id": "sample string",
+        "sender": "sample string",
+        "subject": "sample string",
+        "snippet": "sample string",
+        "priority": "sample string",
+        "priority_reason": "sample string",
+        "received_at": "sample string"
+      }
+    ],
+    "summary": {
+      "total_emails": 0,
+      "emergency_count": 0,
+      "new_business_count": 0,
+      "followup_count": 0,
+      "routine_count": 0
+    }
+  }
+}

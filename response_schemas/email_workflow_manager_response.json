@@ -1,0 +1,90 @@
+{
+  "agent_name": "Email Workflow Manager",
+  "agent_id": "699ee30ec0628a369079493f",
+  "description": "Coordinates email fetching, classification, reply generation, and schedule analysis. Aggregates results into a unified sorted inbox with drafts and timing suggestions.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "processed_emails": [
+      {
+        "email_id": "string",
+        "sender": "string",
+        "subject": "string",
+        "snippet": "string",
+        "priority": "string",
+        "priority_reason": "string",
+        "received_at": "string",
+        "reply_status": "string",
+        "reply_body": "string",
+        "suggested_response_time": "string",
+        "time_slot_start": "string",
+        "time_slot_end": "string"
+      }
+    ],
+    "summary": {
+      "total_processed": "number",
+      "emergency_count": "number",
+      "new_business_count": "number",
+      "followup_count": "number",
+      "routine_count": "number",
+      "auto_sent_count": "number",
+      "pending_review_count": "number"
+    },
+    "todays_free_slots": [
+      {
+        "start": "string",
+        "end": "string",
+        "duration_minutes": "number"
+      }
+    ],
+    "upcoming_meetings": [
+      {
+        "title": "string",
+        "start": "string",
+        "end": "string"
+      }
+    ]
+  },
+  "example_response": {
+    "processed_emails": [
+      {
+        "email_id": "sample string",
+        "sender": "sample string",
+        "subject": "sample string",
+        "snippet": "sample string",
+        "priority": "sample string",
+        "priority_reason": "sample string",
+        "received_at": "sample string",
+        "reply_status": "sample string",
+        "reply_body": "sample string",
+        "suggested_response_time": "sample string",
+        "time_slot_start": "sample string",
+        "time_slot_end": "sample string"
+      }
+    ],
+    "summary": {
+      "total_processed": 0,
+      "emergency_count": 0,
+      "new_business_count": 0,
+      "followup_count": 0,
+      "routine_count": 0,
+      "auto_sent_count": 0,
+      "pending_review_count": 0
+    },
+    "todays_free_slots": [
+      {
+        "start": "sample string",
+        "end": "sample string",
+        "duration_minutes": 0
+      }
+    ],
+    "upcoming_meetings": [
+      {
+        "title": "sample string",
+        "start": "sample string",
+        "end": "sample string"
+      }
+    ]
+  }
+}

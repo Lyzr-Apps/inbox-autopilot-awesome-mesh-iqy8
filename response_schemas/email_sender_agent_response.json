@@ -1,0 +1,36 @@
+{
+  "agent_name": "Email Sender Agent",
+  "agent_id": "699ee30efb33c8866e14efda",
+  "description": "Sends approved email drafts after consultant review. Dispatches finalized replies via Gmail with any edits applied.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "sent_emails": [
+      {
+        "email_id": "string",
+        "recipient": "string",
+        "subject": "string",
+        "status": "string",
+        "sent_at": "string",
+        "error_message": "string"
+      }
+    ],
+    "total_sent": "number",
+    "total_failed": "number"
+  },
+  "example_response": {
+    "sent_emails": [
+      {
+        "email_id": "sample string",
+        "recipient": "sample string",
+        "subject": "sample string",
+        "status": "sample string",
+        "sent_at": "sample string",
+        "error_message": "sample string"
+      }
+    ],
+    "total_sent": 0,
+    "total_failed": 0
+  }
+}

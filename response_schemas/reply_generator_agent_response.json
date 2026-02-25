@@ -1,0 +1,40 @@
+{
+  "agent_name": "Reply Generator Agent",
+  "agent_id": "699ee2eae4a4ca3219d13179",
+  "description": "Generates context-aware reply drafts tailored to email content and priority. Auto-sends routine replies via Gmail; queues complex/important drafts for review.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "drafts": [
+      {
+        "email_id": "string",
+        "sender": "string",
+        "subject": "string",
+        "original_snippet": "string",
+        "priority": "string",
+        "reply_body": "string",
+        "status": "string",
+        "suggested_subject": "string"
+      }
+    ],
+    "auto_sent_count": "number",
+    "pending_review_count": "number"
+  },
+  "example_response": {
+    "drafts": [
+      {
+        "email_id": "sample string",
+        "sender": "sample string",
+        "subject": "sample string",
+        "original_snippet": "sample string",
+        "priority": "sample string",
+        "reply_body": "sample string",
+        "status": "sample string",
+        "suggested_subject": "sample string"
+      }
+    ],
+    "auto_sent_count": 0,
+    "pending_review_count": 0
+  }
+}
